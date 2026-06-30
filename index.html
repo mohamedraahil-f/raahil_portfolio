@@ -1,0 +1,547 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohamed Raahil F — RTL Design & Embedded Systems Engineer</title>
+  <meta name="description" content="Portfolio of Mohamed Raahil F, ECE student at MIT Anna University specializing in RTL Design, VLSI, FPGA & Embedded Systems.">
+  <meta name="author" content="Mohamed Raahil F">
+  
+  <meta property="og:title" content="Mohamed Raahil F — RTL & Embedded Systems Portfolio">
+  <meta property="og:description" content="ECE undergraduate passionate about RTL Design, VLSI, FPGA development and Embedded Systems.">
+  <meta property="og:type" content="website">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["Poppins", "system-ui", "sans-serif"],
+            sans: ["Inter", "system-ui", "sans-serif"],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --radius: 0.875rem;
+      /* Premium dark palette variables */
+      --background: oklch(0.16 0.03 260);          
+      --foreground: oklch(0.97 0.005 250);
+      --primary: oklch(0.72 0.16 235);              
+      --accent: oklch(0.65 0.20 255);               
+      --border: oklch(1 0 0 / 8%);
+      --glass-bg: oklch(0.20 0.03 260 / 0.5);
+      --glass-border: oklch(1 0 0 / 0.08);
+      
+      --gradient-primary: linear-gradient(135deg, oklch(0.72 0.18 235), oklch(0.65 0.20 255));
+      --gradient-text: linear-gradient(135deg, oklch(0.95 0.04 220), oklch(0.72 0.18 235));
+      --shadow-glow: 0 0 40px oklch(0.72 0.18 235 / 0.35);
+      --shadow-elegant: 0 20px 60px -20px oklch(0.10 0.05 260 / 0.6);
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: 'Inter', system-ui, sans-serif;
+      background-image:
+        radial-gradient(ellipse at top, oklch(0.65 0.20 255 / 0.10), transparent 50%),
+        radial-gradient(ellipse at bottom, oklch(0.72 0.18 235 / 0.08), transparent 50%);
+      background-attachment: fixed;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Poppins', system-ui, sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Custom Premium Utilities mapped from styles.css */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px) saturate(140%);
+      border: 1px solid var(--glass-border);
+    }
+    .text-gradient {
+      background: var(--gradient-text);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .bg-gradient-primary {
+      background: var(--gradient-primary);
+    }
+    .shadow-glow {
+      box-shadow: var(--shadow-glow);
+    }
+    .glow-ring:hover {
+      box-shadow: 0 0 0 1px oklch(0.72 0.18 235 / 0.4), 0 0 30px oklch(0.72 0.18 235 / 0.35);
+    }
+
+    /* Grid Background & Animations */
+    .grid-bg {
+      background-image:
+        linear-gradient(oklch(0.72 0.18 235 / 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, oklch(0.72 0.18 235 / 0.08) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: grid-move 20s linear infinite;
+    }
+
+    @keyframes grid-move {
+      0% { background-position: 0 0; }
+      100% { background-position: 60px 60px; }
+    }
+    @keyframes float-y {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+    .animate-float {
+      animation: float-y 6s ease-in-out infinite;
+    }
+    
+    /* Typewriter effect emulation fallback */
+    .typewriter-text::after {
+      content: "RTL Design Engineer";
+      animation: changeText 10s infinite;
+      color: oklch(0.72 0.16 235);
+    }
+    @keyframes changeText {
+      0%, 20% { content: "RTL Design Engineer"; }
+      25%, 45% { content: "Digital Design"; }
+      50%, 70% { content: "Embedded Systems"; }
+      75%, 95% { content: "FPGA Development"; }
+    }
+  </style>
+</head>
+<body class="relative min-h-screen overflow-x-hidden">
+
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 grid-bg opacity-30"></div>
+  <div aria-hidden="true" class="pointer-events-none fixed -left-32 top-20 -z-10 h-96 w-96 rounded-full bg-cyan-500/10 blur-[120px]"></div>
+  <div aria-hidden="true" class="pointer-events-none fixed -right-32 top-1/2 -z-10 h-96 w-96 rounded-full bg-blue-500/10 blur-[140px]"></div>
+
+  <header id="navbar" class="fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-transparent">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+      <a href="#home" class="flex items-center gap-2 font-display text-lg font-bold">
+        <span class="grid h-8 w-8 place-items-center rounded-lg bg-gradient-primary text-slate-900 shadow-glow">
+          <i data-lucide="cpu" class="h-4 w-4"></i>
+        </span>
+        <span class="text-gradient">Raahil.F</span>
+      </a>
+
+      <nav class="hidden items-center gap-1 lg:flex">
+        <a href="#home" class="rounded-full px-3 py-1.5 text-sm text-slate-400 transition hover:bg-white/5 hover:text-white">Home</a>
+        <a href="#about" class="rounded-full px-3 py-1.5 text-sm text-slate-400 transition hover:bg-white/5 hover:text-white">About</a>
+        <a href="#education" class="rounded-full px-3 py-1.5 text-sm text-slate-400 transition hover:bg-white/5 hover:text-white">Education</a>
+        <a href="#experience" class="rounded-full px-3 py-1.5 text-sm text-slate-400 transition hover:bg-white/5 hover:text-white">Experience</a>
+        <a href="#skills" class="rounded-full px-3 py-1.5 text-sm text-slate-400 transition hover:bg-white/5 hover:text-white">Skills</a>
+        <a href="#projects" class="rounded-full px-3 py-1.5 text-sm text-slate-400 transition hover:bg-white/5 hover:text-white">Projects</a>
+        <a href="#certifications" class="rounded-full px-3 py-1.5 text-sm text-slate-400 transition hover:bg-white/5 hover:text-white">Certifications</a>
+        <a href="#achievements" class="rounded-full px-3 py-1.5 text-sm text-slate-400 transition hover:bg-white/5 hover:text-white">Achievements</a>
+        <a href="#contact" class="rounded-full px-3 py-1.5 text-sm text-slate-400 transition hover:bg-white/5 hover:text-white">Contact</a>
+      </nav>
+
+      <a href="#contact" class="hidden rounded-full bg-gradient-primary px-5 py-2 text-sm font-semibold text-slate-900 shadow-glow transition hover:scale-105 lg:inline-flex">
+        Hire Me
+      </a>
+
+      <button id="menu-btn" aria-label="Toggle menu" class="grid h-10 w-10 place-items-center rounded-lg glass lg:hidden">
+        <i data-lucide="menu" class="h-5 w-5"></i>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden glass border-t border-white/5 px-6 py-4 lg:hidden">
+      <div class="flex flex-col gap-1">
+        <a href="#home" class="mobile-link rounded-lg px-3 py-2 text-sm text-slate-400 hover:bg-white/5 hover:text-white">Home</a>
+        <a href="#about" class="mobile-link rounded-lg px-3 py-2 text-sm text-slate-400 hover:bg-white/5 hover:text-white">About</a>
+        <a href="#education" class="mobile-link rounded-lg px-3 py-2 text-sm text-slate-400 hover:bg-white/5 hover:text-white">Education</a>
+        <a href="#experience" class="mobile-link rounded-lg px-3 py-2 text-sm text-slate-400 hover:bg-white/5 hover:text-white">Experience</a>
+        <a href="#skills" class="mobile-link rounded-lg px-3 py-2 text-sm text-slate-400 hover:bg-white/5 hover:text-white">Skills</a>
+        <a href="#projects" class="mobile-link rounded-lg px-3 py-2 text-sm text-slate-400 hover:bg-white/5 hover:text-white">Projects</a>
+        <a href="#certifications" class="mobile-link rounded-lg px-3 py-2 text-sm text-slate-400 hover:bg-white/5 hover:text-white">Certifications</a>
+        <a href="#achievements" class="mobile-link rounded-lg px-3 py-2 text-sm text-slate-400 hover:bg-white/5 hover:text-white">Achievements</a>
+        <a href="#contact" class="mobile-link rounded-lg px-3 py-2 text-sm text-slate-400 hover:bg-white/5 hover:text-white">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="relative flex min-h-screen items-center px-6 pt-32 pb-20">
+      <div class="mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+        <div class="space-y-6">
+          <span class="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs font-medium text-sky-400">
+            <i data-lucide="sparkles" class="h-3.5 w-3.5"></i> Available for VLSI / RTL Internships
+          </span>
+
+          <h1 class="font-display text-5xl font-extrabold leading-[1.05] sm:text-6xl lg:text-7xl text-white">
+            Hello, I'm <br>
+            <span class="text-gradient">Mohamed Raahil F</span>
+          </h1>
+
+          <div class="flex items-center gap-3 text-xl font-medium text-slate-400 sm:text-2xl">
+            <span class="h-px w-10 bg-sky-400"></span>
+            <span class="typewriter-text"></span>
+          </div>
+
+          <p class="max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
+            Electronics & Communication Engineering student at Madras Institute of Technology, Anna University — crafting digital hardware with Verilog, SystemVerilog, and FPGA platforms.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#" class="group inline-flex items-center gap-2 rounded-full bg-gradient-primary px-6 py-3 font-semibold text-slate-900 shadow-glow transition hover:scale-[1.03]">
+              <i data-lucide="download" class="h-4 w-4"></i> Download Resume
+            </a>
+            <a href="#projects" class="group inline-flex items-center gap-2 rounded-full glass px-6 py-3 font-semibold text-white transition hover:border-sky-400/40 hover:text-sky-400">
+              View Projects
+              <i data-lucide="arrow-right" class="h-4 w-4 transition group-hover:translate-x-1"></i>
+            </a>
+          </div>
+
+          <div class="flex items-center gap-3 pt-4">
+            <a href="https://linkedin.com/in/mohamed-raahil-f" class="grid h-10 w-10 place-items-center rounded-full glass text-slate-400 transition hover:text-sky-400 border border-white/5 hover:border-sky-400/40"><i data-lucide="linkedin" class="h-4 w-4"></i></a>
+            <a href="#" class="grid h-10 w-10 place-items-center rounded-full glass text-slate-400 transition hover:text-sky-400 border border-white/5 hover:border-sky-400/40"><i data-lucide="github" class="h-4 w-4"></i></a>
+            <a href="mailto:mohamedraahil.f@gmail.com" class="grid h-10 w-10 place-items-center rounded-full glass text-slate-400 transition hover:text-sky-400 border border-white/5 hover:border-sky-400/40"><i data-lucide="mail" class="h-4 w-4"></i></a>
+            <a href="tel:+918610479420" class="grid h-10 w-10 place-items-center rounded-full glass text-slate-400 transition hover:text-sky-400 border border-white/5 hover:border-sky-400/40"><i data-lucide="phone" class="h-4 w-4"></i></a>
+          </div>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-md">
+          <div class="absolute -inset-6 rounded-[2rem] bg-gradient-primary opacity-20 blur-3xl"></div>
+          <div class="relative animate-float overflow-hidden rounded-[2rem] glass p-2 shadow-elegant">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" alt="Semiconductor chip" class="h-full w-full rounded-[1.75rem] object-cover opacity-80" />
+            <div class="absolute inset-2 rounded-[1.75rem] ring-1 ring-inset ring-white/10"></div>
+          </div>
+
+          <div class="absolute -left-4 top-10 rounded-2xl glass px-4 py-3 shadow-elegant border border-white/10">
+            <div class="flex items-center gap-2 text-xs font-semibold text-white">
+              <i data-lucide="zap" class="h-4 w-4 text-sky-400"></i> Verilog · HDL
+            </div>
+          </div>
+          <div class="absolute -right-4 bottom-10 rounded-2xl glass px-4 py-3 shadow-elegant border border-white/10">
+            <div class="flex items-center gap-2 text-xs font-semibold text-white">
+              <i data-lucide="cpu" class="h-4 w-4 text-sky-400"></i> Basys 3 FPGA
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="mx-auto max-w-7xl px-6 py-24">
+      <div class="mx-auto mb-14 max-w-2xl text-center">
+        <span class="inline-block rounded-full glass px-4 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-sky-400">About Me</span>
+        <h2 class="mt-4 text-4xl font-bold sm:text-5xl text-white">Designing tomorrow's silicon, today</h2>
+      </div>
+      <div class="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
+        <div class="rounded-3xl glass p-8 shadow-elegant border border-white/5">
+          <p class="text-lg leading-relaxed text-slate-400">
+            I am an Electronics and Communication Engineering student at <span class="text-white font-medium">Madras Institute of Technology</span> with a strong interest in Digital Electronics, RTL Design, FPGA Development, and Embedded Systems. I enjoy solving hardware design challenges using <span class="text-sky-400 font-medium">Verilog, SystemVerilog</span>, and embedded platforms such as Arduino and ESP32.
+          </p>
+          <p class="mt-4 text-lg leading-relaxed text-slate-400">
+            My objective is to build reliable and efficient digital systems while continuously improving my technical expertise in <span class="text-sky-400 font-medium">VLSI Design</span>.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="rounded-full border border-sky-400/30 bg-sky-400/10 px-3 py-1 text-xs font-medium text-sky-400">Digital Design</span>
+            <span class="rounded-full border border-sky-400/30 bg-sky-400/10 px-3 py-1 text-xs font-medium text-sky-400">RTL Design</span>
+            <span class="rounded-full border border-sky-400/30 bg-sky-400/10 px-3 py-1 text-xs font-medium text-sky-400">Embedded Systems</span>
+            <span class="rounded-full border border-sky-400/30 bg-sky-400/10 px-3 py-1 text-xs font-medium text-sky-400">FPGA Development</span>
+            <span class="rounded-full border border-sky-400/30 bg-sky-400/10 px-3 py-1 text-xs font-medium text-sky-400">Problem Solving</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded-2xl glass p-6 text-center border border-white/5 glow-ring transition">
+            <div class="text-gradient text-4xl font-bold">7.53</div>
+            <div class="mt-1 text-sm text-slate-400">CGPA</div>
+          </div>
+          <div class="rounded-2xl glass p-6 text-center border border-white/5 glow-ring transition">
+            <div class="text-gradient text-4xl font-bold">4+</div>
+            <div class="mt-1 text-sm text-slate-400">Projects</div>
+          </div>
+          <div class="rounded-2xl glass p-6 text-center border border-white/5 glow-ring transition">
+            <div class="text-gradient text-4xl font-bold">1</div>
+            <div class="mt-1 text-sm text-slate-400">Internship</div>
+          </div>
+          <div class="rounded-2xl glass p-6 text-center border border-white/5 glow-ring transition">
+            <div class="text-gradient text-4xl font-bold">5+</div>
+            <div class="mt-1 text-sm text-slate-400">Tools Mastered</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="mx-auto max-w-7xl px-6 py-24">
+      <div class="mx-auto mb-14 max-w-2xl text-center">
+        <span class="inline-block rounded-full glass px-4 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-sky-400">Education</span>
+        <h2 class="mt-4 text-4xl font-bold sm:text-5xl text-white">Academic Foundations</h2>
+      </div>
+      <div class="relative mx-auto max-w-3xl space-y-8">
+        <div class="rounded-2xl glass p-6 shadow-elegant border border-white/5 glow-ring transition">
+          <div class="text-xs font-semibold uppercase tracking-wider text-sky-400">2022 – 2026</div>
+          <h3 class="mt-1 text-xl font-bold text-white">Madras Institute of Technology, Anna University</h3>
+          <div class="text-sm text-slate-400">B.E Electronics and Communication Engineering</div>
+          <div class="mt-2 text-sm font-medium text-white">CGPA: 7.53</div>
+        </div>
+        <div class="rounded-2xl glass p-6 shadow-elegant border border-white/5 glow-ring transition">
+          <div class="text-xs font-semibold uppercase tracking-wider text-sky-400">2022</div>
+          <h3 class="mt-1 text-xl font-bold text-white">Rose Mary Matric Higher Secondary School</h3>
+          <div class="text-sm text-slate-400">HSC</div>
+          <div class="mt-2 text-sm font-medium text-white">Percentage: 94.83%</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="mx-auto max-w-7xl px-6 py-24">
+      <div class="mx-auto mb-14 max-w-2xl text-center">
+        <span class="inline-block rounded-full glass px-4 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-sky-400">Experience</span>
+        <h2 class="mt-4 text-4xl font-bold sm:text-5xl text-white">Where I've Built</h2>
+      </div>
+      <div class="mx-auto max-w-3xl rounded-3xl glass p-8 shadow-elegant border border-white/5">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="flex items-start gap-4">
+            <div class="grid h-12 w-12 place-items-center rounded-xl bg-gradient-primary text-slate-900 shadow-glow">
+              <i data-lucide="briefcase" class="h-5 w-5"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-white">Student Trainee</h3>
+              <div class="text-sky-400">Maxvy</div>
+            </div>
+          </div>
+          <span class="rounded-full glass px-3 py-1 text-xs font-semibold text-slate-400 border border-white/5">
+            June 2025 – July 2025
+          </span>
+        </div>
+        <ul class="mt-6 space-y-3">
+          <li class="flex items-start gap-3 text-slate-400">
+            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-sky-400 shadow-glow"></span>
+            <span>Designed RTL modules using Verilog and SystemVerilog</span>
+          </li>
+          <li class="flex items-start gap-3 text-slate-400">
+            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-sky-400 shadow-glow"></span>
+            <span>Verified RTL functionality through simulation</span>
+          </li>
+          <li class="flex items-start gap-3 text-slate-400">
+            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-sky-400 shadow-glow"></span>
+            <span>Debugged hardware logic and timing issues</span>
+          </li>
+          <li class="flex items-start gap-3 text-slate-400">
+            <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-sky-400 shadow-glow"></span>
+            <span>Strengthened Digital Design concepts & HDL development workflows</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="skills" class="mx-auto max-w-7xl px-6 py-24">
+      <div class="mx-auto mb-14 max-w-2xl text-center">
+        <span class="inline-block rounded-full glass px-4 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-sky-400">Skills</span>
+        <h2 class="mt-4 text-4xl font-bold sm:text-5xl text-white">Technical Stack</h2>
+        <p class="mt-3 text-slate-400">A toolkit forged across digital design, embedded systems and RF.</p>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div class="rounded-2xl glass p-6 border border-white/5 hover:-translate-y-1 transition duration-300">
+          <div class="flex items-center gap-3">
+            <div class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-primary text-slate-900 shadow-glow"><i data-lucide="code-2" class="h-4 w-4"></i></div>
+            <h3 class="text-lg font-bold text-white">Programming</h3>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-400">Verilog</span>
+            <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-400">SystemVerilog</span>
+            <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-400">C</span>
+            <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-400">Python</span>
+          </div>
+        </div>
+        <div class="rounded-2xl glass p-6 border border-white/5 hover:-translate-y-1 transition duration-300">
+          <div class="flex items-center gap-3">
+            <div class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-primary text-slate-900 shadow-glow"><i data-lucide="cpu" class="h-4 w-4"></i></div>
+            <h3 class="text-lg font-bold text-white">Core Skills</h3>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-400">RTL Design</span>
+            <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-400">Verification</span>
+            <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-400">Digital Logic</span>
+            <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-400">FPGA Design</span>
+          </div>
+        </div>
+        <div class="rounded-2xl glass p-6 border border-white/5 hover:-translate-y-1 transition duration-300">
+          <div class="flex items-center gap-3">
+            <div class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-primary text-slate-900 shadow-glow"><i data-lucide="wrench" class="h-4 w-4"></i></div>
+            <h3 class="text-lg font-bold text-white">Tools & HW</h3>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-400">Vivado</span>
+            <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-400">Basys 3 FPGA</span>
+            <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-400">Arduino/ESP32</span>
+            <span class="rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-400">CST Studio</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="mx-auto max-w-7xl px-6 py-24">
+      <div class="mx-auto mb-14 max-w-2xl text-center">
+        <span class="inline-block rounded-full glass px-4 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-sky-400">Projects</span>
+        <h2 class="mt-4 text-4xl font-bold sm:text-5xl text-white">Selected Work</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="group relative overflow-hidden rounded-3xl glass p-7 border border-white/5 hover:-translate-y-1 transition duration-300">
+          <div class="flex items-start justify-between">
+            <div class="grid h-12 w-12 place-items-center rounded-xl bg-gradient-primary text-slate-900 shadow-glow"><i data-lucide="code-2" class="h-5 w-5"></i></div>
+            <span class="text-xs font-mono text-slate-400">01</span>
+          </div>
+          <h3 class="mt-5 text-xl font-bold text-white">Booth Multiplier & Restoring Division</h3>
+          <p class="mt-2 text-sm text-slate-400">Designed, simulated and implemented Booth Multiplier and Restoring Division algorithms in Verilog on Basys 3 FPGA.</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-400">Verilog HDL</span>
+            <span class="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-400">Basys 3 FPGA</span>
+            <span class="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-400">Vivado</span>
+          </div>
+        </div>
+        <div class="group relative overflow-hidden rounded-3xl glass p-7 border border-white/5 hover:-translate-y-1 transition duration-300">
+          <div class="flex items-start justify-between">
+            <div class="grid h-12 w-12 place-items-center rounded-xl bg-gradient-primary text-slate-900 shadow-glow"><i data-lucide="cpu" class="h-5 w-5"></i></div>
+            <span class="text-xs font-mono text-slate-400">02</span>
+          </div>
+          <h3 class="mt-5 text-xl font-bold text-white">Obstacle Avoidance Robot</h3>
+          <p class="mt-2 text-sm text-slate-400">Autonomous robot detecting objects using ultrasonic sensors and navigating intelligently, with Bluetooth wireless control.</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <span class="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-400">Arduino</span>
+            <span class="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-400">Embedded C</span>
+            <span class="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-400">HC-05</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications" class="mx-auto max-w-7xl px-6 py-24">
+      <div class="mx-auto mb-14 max-w-2xl text-center">
+        <span class="inline-block rounded-full glass px-4 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-sky-400">Certifications</span>
+        <h2 class="mt-4 text-4xl font-bold sm:text-5xl text-white">Recognitions & Credentials</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-3">
+        <div class="rounded-2xl glass p-6 text-center border border-white/5">
+          <div class="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-gradient-primary text-slate-900 shadow-glow"><i data-lucide="trophy" class="h-5 w-5"></i></div>
+          <h3 class="mt-4 text-lg font-bold text-white">Hackit'25 Hackathon</h3>
+          <p class="mt-1 text-sm text-slate-400">Participant</p>
+        </div>
+        <div class="rounded-2xl glass p-6 text-center border border-white/5">
+          <div class="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-gradient-primary text-slate-900 shadow-glow"><i data-lucide="award" class="h-5 w-5"></i></div>
+          <h3 class="mt-4 text-lg font-bold text-white">Paper Presentation</h3>
+          <p class="mt-1 text-sm text-slate-400">CST National Conference (2024)</p>
+        </div>
+        <div class="rounded-2xl glass p-6 text-center border border-white/5">
+          <div class="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-gradient-primary text-slate-900 shadow-glow"><i data-lucide="award" class="h-5 w-5"></i></div>
+          <h3 class="mt-4 text-lg font-bold text-white">Infosys Springboard</h3>
+          <p class="mt-1 text-sm text-slate-400">Excel Certification (2024)</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="achievements" class="mx-auto max-w-7xl px-6 py-24">
+      <div class="mx-auto mb-14 max-w-2xl text-center">
+        <span class="inline-block rounded-full glass px-4 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-sky-400">Beyond Code</span>
+        <h2 class="mt-4 text-4xl font-bold sm:text-5xl text-white">Extracurricular & Interests</h2>
+      </div>
+      <div class="flex flex-wrap justify-center gap-3">
+        <span class="rounded-full glass px-5 py-2.5 text-sm font-medium text-slate-400 border border-white/5">NSO Volunteer</span>
+        <span class="rounded-full glass px-5 py-2.5 text-sm font-medium text-slate-400 border border-white/5">Department Symposium Organizer</span>
+        <span class="rounded-full glass px-5 py-2.5 text-sm font-medium text-slate-400 border border-white/5">Cricket & Volleyball</span>
+        <span class="rounded-full glass px-5 py-2.5 text-sm font-medium text-slate-400 border border-white/5">Video Editing</span>
+      </div>
+    </section>
+
+    <section id="contact" class="mx-auto max-w-7xl px-6 py-24">
+      <div class="mx-auto mb-14 max-w-2xl text-center">
+        <span class="inline-block rounded-full glass px-4 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-sky-400">Contact</span>
+        <h2 class="mt-4 text-4xl font-bold sm:text-5xl text-white">Let's Build Something</h2>
+      </div>
+      <div class="grid gap-8 lg:grid-cols-[1fr_1.2fr]">
+        <div class="space-y-4">
+          <div class="flex items-center gap-4 rounded-2xl glass p-5 border border-white/5">
+            <div class="grid h-11 w-11 flex-none place-items-center rounded-xl bg-gradient-primary text-slate-900 shadow-glow"><i data-lucide="map-pin" class="h-5 w-5"></i></div>
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-sky-400">Location</div>
+              <div class="text-sm text-white">Tirunelveli, Tamil Nadu</div>
+            </div>
+          </div>
+          <a href="mailto:mohamedraahil.f@gmail.com" class="flex items-center gap-4 rounded-2xl glass p-5 border border-white/5 glow-ring transition">
+            <div class="grid h-11 w-11 flex-none place-items-center rounded-xl bg-gradient-primary text-slate-900 shadow-glow"><i data-lucide="mail" class="h-5 w-5"></i></div>
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-sky-400">Email</div>
+              <div class="text-sm text-white">mohamedraahil.f@gmail.com</div>
+            </div>
+          </a>
+        </div>
+
+        <form class="rounded-3xl glass p-7 border border-white/5 shadow-elegant" onsubmit="event.preventDefault(); alert('Thanks! I will get back to you soon.');">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="text-xs font-semibold uppercase tracking-wider text-sky-400">Your Name</label>
+              <input required type="text" placeholder="John Doe" class="mt-2 w-full rounded-xl border border-white/10 bg-white/5 p-3 text-sm text-white outline-none focus:border-sky-500/50" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold uppercase tracking-wider text-sky-400">Email</label>
+              <input required type="email" placeholder="you@email.com" class="mt-2 w-full rounded-xl border border-white/10 bg-white/5 p-3 text-sm text-white outline-none focus:border-sky-500/50" />
+            </div>
+          </div>
+          <div class="mt-4">
+            <label class="text-xs font-semibold uppercase tracking-wider text-sky-400">Message</label>
+            <textarea required rows="4" placeholder="Tell me about the role..." class="mt-2 w-full rounded-xl border border-white/10 bg-white/5 p-3 text-sm text-white outline-none focus:border-sky-500/50"></textarea>
+          </div>
+          <button type="submit" class="mt-5 inline-flex items-center gap-2 rounded-full bg-gradient-primary px-6 py-3 font-semibold text-slate-900 shadow-glow transition hover:scale-[1.03]">
+            Send Message <i data-lucide="send" class="h-4 w-4"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/5 px-6 py-10 text-center text-sm text-slate-400">
+    Designed & Developed by <span class="text-white font-semibold">Mohamed Raahil F</span> · © 2026
+  </footer>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Mobile Navbar Menu Toggle Logic
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile nav when link is clicked
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Change nav style on scroll
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 30) {
+        navbar.classList.add('glass', 'shadow-lg');
+        navbar.classList.remove('bg-transparent');
+      } else {
+        navbar.classList.remove('glass', 'shadow-lg');
+        navbar.classList.add('bg-transparent');
+      }
+    });
+  </script>
+</body>
+</html>
